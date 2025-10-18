@@ -1,0 +1,16 @@
+class Solution:
+    def findMaxAverage(self, nums: List[int], k: int) -> float:
+        firstIdx = 0
+        maxAvg = float("-inf")
+        cntNum = 0
+        curSum = 0   
+        for num in nums:
+            curSum += num
+            if k > cntNum:
+                cntNum += 1
+            else:
+                curSum -= nums[firstIdx]
+                firstIdx += 1
+            if cntNum == k:
+                maxAvg = max(maxAvg, curSum/cntNum)
+        return maxAvg
